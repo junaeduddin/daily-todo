@@ -8,7 +8,8 @@
 </head>
 <body>
     <div class="container">
-        <h2>Percentage Calculator</h2>
+        <div>
+            <h1>Percentage Calculator</h1>
 
         <label for="part">Part:</label>
         <input type="number" id="part" placeholder="Enter part value">
@@ -17,12 +18,34 @@
         <input type="number" id="total" placeholder="Enter total value">
 
         <br><br>
-        <button id="calculateBtn" disabled>Calculate</button>
-        <button id="clearBtn">Clear</button>
+        <button class="calculate" id="calculateBtn" disabled>Calculate Percentage</button>
+        <button class="clear" id="clearBtn">Clear</button>
 
-        <h3 id="result"></h3>
+        <div>
+           <h3 class="result" id="result">
+            0%
+           </h3>
+           
+        </div>
         <p id="errorMsg" style="color:red;"></p>
-
+        </div>
+        <br>
+        <div class="decrease">
+            <h1>Percentage Decrease Calculator</h1>
+            <label for="original">Total</label>
+            <input type="number" id="original" placeholder="Enter original value">
+            <label for="new">Percentage Decrease(%)</label>
+            <input type="number" id="new" placeholder="Enter new value">
+            <br><br>
+            <button class="calculate" id="decreaseBtn" disabled>Calculate New Value</button>
+            <button class="clear" id="clearDecreaseBtn">Clear</button>
+            <div>
+                <h3 class="result" id="decreaseResult">
+                    0%
+                </h3>
+            </div>
+            <p id="decreaseErrorMsg" style="color:red;"></p>
+        </div>
 
     </div>
 
