@@ -51,3 +51,5 @@ document.getElementById('clearBtn').addEventListener('click', () => {
   calculateBtn.disabled = true; // আবার disable হবে
 });
 
+
+
