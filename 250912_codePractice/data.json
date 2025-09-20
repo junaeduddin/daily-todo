@@ -1,0 +1,8 @@
+
+{
+    "name": "Shakib Al Hasan",
+    "age": 35,
+    "isActive": true,
+    "profession": "Cricketer",
+    "skills": ["Batting", "Bowling", "Fielding"]
+}
