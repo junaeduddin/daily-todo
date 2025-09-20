@@ -16,5 +16,8 @@
   "bugs": {
     "url": "https://github.com/junaeduddin/daily-todo/issues"
   },
-  "homepage": "https://github.com/junaeduddin/daily-todo#readme"
+  "homepage": "https://github.com/junaeduddin/daily-todo#readme",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
 }
