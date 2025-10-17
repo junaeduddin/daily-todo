@@ -12,7 +12,7 @@ console.log(custName()); // Output: Junaed Hossain
 function nameTaka() {
     let paidAmount = 500;
     let payableAmount = 550;
-    let customerName = custName();
+    let customerName = custName(); //previous function call 
     let change = `Payment Successful for ${customerName}. Change Amount: TK${(paidAmount - payableAmount)}`;
     return change;
 }
