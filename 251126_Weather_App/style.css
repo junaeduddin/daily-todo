@@ -1,0 +1,53 @@
+body {
+    margin: auto;
+    font-family: Arial, sans-serif;
+}
+.container {
+    background: linear-gradient(90deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 400px;
+    height: 400px;
+    text-align: center;
+    margin: auto;
+    margin-top: 50px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.weather-box {
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    align-items: center;
+    text-align: center;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#cityInput {
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    width: 200px;
+    height: 20px;
+}
+
+#searchBtn {
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 15px;
+    /* margin-top: 10px; */
+    width: 100px;
+    height: 30px;
+    margin-left: 10px;
+}
+
+#searchBtn:hover {
+    background-color: #45a049;
+}
