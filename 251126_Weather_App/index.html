@@ -11,7 +11,7 @@
     <div class="container">
         <h1>Weather App</h1>
         <div class="weather-box">
-            <h4>Location</h2>
+            <h4>Location</h4>
             <input type="text" id="cityInput" placeholder="Enter city name">
             <button id="searchBtn" > Search</button>
         </div>
@@ -39,5 +39,30 @@
 
          </div>
     </div>
+
+    <script> 
+
+    const apiKey = "1b3aa27f50a652bfcd0188b81f9b5696"; 
+    const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+    
+    document.getElementById("searchBtn").addEventListener("click", function(){
+        const city = document.getElementById("cityInput").value;
+        checkWeather(city);
+    });
+
+    async function checkWeather(city){
+        const response = await fetch (apiUrl + city + `&appid=${apiKey}`);
+        var data = await response.json();
+        console.log(data);
+
+        document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+        document.querySelector(".city").innerHTML = data.name;
+        document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+        document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+        // document.querySelector("#weatherIcon").src = "/251126_Weather_App/asset" + data.weather[0].icon + ".png";
+    }
+
+    checkWeather(city);
+    </script>
 </body>
 </html>

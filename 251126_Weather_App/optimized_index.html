@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/251126_Weather_App/style.css">
+    <title>Weather App</title>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Weather App</h1>
+
+        <div class="weather-box">
+            <h4>Location</h4>
+            <input type="text" id="cityInput" placeholder="Enter city name">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <div id="weatherResult">
+            <img id="weatherIcon" src="/251126_Weather_App/asset/clear.png">  
+            <h1 class="temp">--°C</h1> 
+            <h2 class="city">City</h2>
+
+            <div class="details">
+                <div class="col">
+                    <img src="/251126_Weather_App/asset/humidity.png" alt="">
+                    <div>
+                        <p class="humidity">--%</p>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <img src="/251126_Weather_App/asset/wind.png" alt="">
+                    <div>
+                        <p class="wind">-- km/h</p>
+                        <p>Wind Speed</p>
+                    </div>
+                </div>
+            </div> 
+        </div>
+    </div>
+
+    <script>
+        const apiKey = "1b3aa27f50a652bfcd0188b81f9b5696";
+        const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+        const iconMap = {
+            "01d": "clear.png",  "01n": "clear.png",
+            "02d": "clouds.png", "02n": "clouds.png",
+            "03d": "clouds.png", "03n": "clouds.png",
+            "04d": "clouds.png", "04n": "clouds.png",
+            "09d": "rain.png",   "09n": "rain.png",
+            "10d": "rain.png",   "10n": "rain.png",
+            "11d": "storm.png",  "11n": "storm.png",
+            "13d": "snow.png",   "13n": "snow.png",
+            "50d": "mist.png",   "50n": "mist.png"
+        };
+
+        document.getElementById("searchBtn").addEventListener("click", () => {
+            const city = document.getElementById("cityInput").value.trim();
+            
+            if (!city) {
+                alert("Please enter a city name!");
+                return;
+            }
+
+            checkWeather(city);
+        });
+
+        async function checkWeather(city) {
+            try {
+                const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+
+                if (!response.ok) {
+                    alert("City not found!");
+                    return;
+                }
+
+                const data = await response.json();
+                console.log(data);
+
+                document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+                document.querySelector(".city").innerHTML = data.name;
+                document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+                document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+
+                const icon = data.weather[0].icon;
+                document.getElementById("weatherIcon").src =
+                    `/251126_Weather_App/asset/${iconMap[icon] || "clear.png"}`;
+
+            } catch (error) {
+                console.error(error);
+                alert("Error fetching weather!");
+            }
+        }
+    </script>
+
+</body>
+</html>

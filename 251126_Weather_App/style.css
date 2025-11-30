@@ -10,7 +10,6 @@ body {
     /* height: 400px; */
     text-align: center;
     margin: 50px auto;
-    margin-top: 50px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 .weather-box {
@@ -54,26 +53,27 @@ body {
 #weatherResult h1 {
     font-size: 80px;
     font-weight: 500;
+    margin-bottom: 5px;
 }
 #weatherResult h2 {
     font-size: 45px;
     font-weight: 400;
-    margin-top: -10px;
+    margin-top: 5px;
 }
 
 #weatherIcon {
     width: 170px;
     /* height: 100px; */
-    margin-top: 30px;
+    margin-top: 10px;
 }
 .details {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 50px;
+    margin-top: 15px;
     background-color: rgba(255, 255, 255, 0.2);
     border-radius: 10px;
-    padding: 0 20px;
+    padding: 10px 20px;
     color: #e3e9ec;
 }
 .col {
@@ -88,7 +88,7 @@ body {
 }
 .col p {
     margin: 0;
-    font-size: 14px;
+    font-size: 20px;
     font-weight: bold;
     text-align: left;
 }
